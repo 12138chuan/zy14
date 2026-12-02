@@ -1,5 +1,5 @@
 /* =========================================================
-   胃安 / TummyBuddy — 视觉系统
+   胃安 / Weisafety — 视觉系统
    Warm paper, deep green, terracotta. Designed for phones first.
    ========================================================= */
 
@@ -75,7 +75,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @keyframes screenIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 .boot { min-height: 100vh; display: grid; place-items: center; align-content: center; gap: 16px; color: var(--green); }
-.boot-mark { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; background: var(--green); color: var(--paper-2); font-family: var(--font-serif); font-size: 26px; animation: bootPulse 1.4s ease-in-out infinite; }
+.boot-logo { display: block; width: 64px; height: 64px; filter: drop-shadow(0 10px 22px rgba(47, 90, 74, .24)); animation: bootPulse 1.4s ease-in-out infinite; }
 .boot p { font-size: 13px; letter-spacing: .1em; color: var(--muted); }
 @keyframes bootPulse { 0%, 100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.05); opacity: 1; } }
 
@@ -149,7 +149,7 @@ body[data-lang="en"] .section-head h2 { font-family: var(--font-en); font-weight
   backdrop-filter: blur(14px);
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
-.logo-svg { display: block; border-radius: 12px; box-shadow: 0 4px 12px rgba(47, 90, 74, .16); }
+.logo-img { display: block; flex: 0 0 auto; filter: drop-shadow(0 4px 10px rgba(47, 90, 74, .18)); }
 .brand-copy { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
 .brand-copy strong { font-family: var(--font-serif); font-size: 18px; letter-spacing: .03em; color: var(--green-deep); }
 body[data-lang="en"] .brand-copy strong { font-family: var(--font-en); font-weight: 800; letter-spacing: -.04em; }
@@ -364,7 +364,6 @@ body[data-lang="en"] .setup-card h1 { font-family: var(--font-en); font-weight: 
 .hero-copy h1.hero-title {
   font-family: var(--font-serif); font-size: clamp(42px, 11vw, 68px); line-height: .98;
   letter-spacing: -.055em; color: var(--red); margin: 2px 0 6px;
-  text-shadow: 0 2px 0 rgba(255, 251, 243, .6);
 }
 body[data-lang="en"] .hero-copy h1.hero-title { font-family: var(--font-en); font-weight: 900; font-size: clamp(38px, 10vw, 62px); letter-spacing: -.065em; }
 .hero-sub { font-family: var(--font-serif); font-size: clamp(20px, 5vw, 27px); line-height: 1.3; color: var(--green-deep); letter-spacing: -.02em; }
@@ -537,6 +536,16 @@ body[data-lang="en"] .profile-head-copy h1 { font-family: var(--font-en); font-w
 .ep-foot { position: relative; display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 9px; border-top: 1px solid rgba(255, 251, 243, .13); color: rgba(255, 251, 243, .55); font-size: 8.5px; }
 .ep-foot span { display: inline-flex; align-items: center; gap: 3px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ep-foot .icon { width: 11px; height: 11px; }
+.ep-history {
+  position: relative; display: flex; align-items: center; gap: 7px; width: 100%;
+  margin-top: 10px; padding: 10px 0 0; border: 0; border-top: 1px solid rgba(255, 251, 243, .13);
+  background: none; color: rgba(255, 251, 243, .88); font-size: 10.5px; font-weight: 700;
+  text-align: left; cursor: pointer;
+}
+.ep-history .icon { width: 14px; height: 14px; color: #e8c88b; }
+.ep-history small { margin-left: auto; color: rgba(255, 251, 243, .5); font-size: 9px; font-weight: 400; }
+.ep-history .icon:last-child { width: 12px; height: 12px; color: rgba(255, 251, 243, .5); }
+.ep-history:hover { color: #fff; }
 .form-card { margin-top: 14px; padding: 18px 16px; border-radius: 22px; background: var(--paper-2); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
 .form-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
 .form-num { width: 26px; height: 26px; border-radius: 9px; background: var(--green-soft); color: var(--green-deep); display: grid; place-items: center; font-size: 9px; font-weight: 800; flex: 0 0 auto; }
@@ -1540,7 +1549,7 @@ body.big-text .el-address { font-size: 20px; }
 
 
 /* =========================================================
-   v3 additions — body map, camera guides, result big text, 小安 companion
+   v3 additions — body map, camera guides, result big text, FAQ panel
    ========================================================= */
 
 /* ---------- 人体图：九分区 ---------- */
@@ -1623,7 +1632,7 @@ body.big-text .el-address { font-size: 20px; }
 .result-page.is-big .result-bottom-actions { gap: 10px; }
 .bigtext-toggle.is-on { background: var(--green); color: #fff; border-color: var(--green); }
 
-/* ---------- 小安 · 陪伴智能体 ---------- */
+/* ---------- 固定问答面板 ---------- */
 .anp-fab {
   position: fixed; right: 16px; bottom: calc(74px + env(safe-area-inset-bottom));
   width: 60px; height: 60px; border-radius: 50%; border: 1px solid rgba(47, 90, 74, .22);
@@ -1829,9 +1838,340 @@ body.big-text .pain-legend li strong { font-size: 14px; }
 body.big-text .pain-legend li p { font-size: 13px; }
 body.big-text .severity-block .range-labels span { font-size: 13px; }
 
-/* 有小安在时，底部固定操作条给悬浮球让出位置 */
+/* 有问答悬浮球时，底部固定操作条给悬浮球让出位置 */
 @media (max-width: 759px) {
   body.has-sticky .anp-fab { bottom: calc(146px + env(safe-area-inset-bottom)); }
   body.has-sticky .anp-panel { bottom: calc(206px + env(safe-area-inset-bottom)); }
   body.has-sticky .sticky-actions { padding-right: 78px; }
+}
+
+/* =========================================================
+   v3.2：暗色模式、顶栏开关、分诊页、历史记录
+   ========================================================= */
+
+/* ---------- 顶栏两个小开关 ---------- */
+.ui-toggle {
+  width: 34px; height: 34px; flex: none; border-radius: 50%;
+  border: 1px solid var(--line-strong); background: var(--paper-2); color: var(--ink-soft);
+  display: grid; place-items: center; padding: 0; cursor: pointer;
+  font: 800 14px/1 var(--font-sans, system-ui); transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.ui-toggle:hover { border-color: var(--green); color: var(--green-deep); }
+.ui-toggle.is-on { background: var(--green); color: #fff; border-color: var(--green); }
+.ui-toggle .icon { width: 17px; height: 17px; }
+.ui-toggle-text { font-family: "Songti SC", "STSong", serif; font-size: 16px; }
+
+/* ---------- 分诊页 ---------- */
+.triage-page { padding-top: 4px; }
+.triage-head { padding: 10px 0 12px; }
+.triage-head .back-link {
+  display: inline-flex; align-items: center; gap: 4px; margin-bottom: 12px;
+  background: none; border: none; padding: 0; cursor: pointer;
+  color: var(--muted); font-size: 11.5px; font-weight: 700;
+}
+.triage-head .back-link .icon { width: 14px; height: 14px; }
+.triage-head h1 { margin: 2px 0 8px; }
+.triage-head > p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.7; max-width: 46em; }
+.triage-page .entries { margin-top: 4px; }
+
+/* ---------- 历史记录 ---------- */
+.history-page { padding-top: 4px; }
+.hist-toolbar { display: flex; align-items: center; justify-content: space-between; margin: 2px 0 10px; font-size: 11px; color: var(--muted); }
+.hist-card {
+  position: relative; padding: 14px 14px 10px; margin-bottom: 10px;
+  background: var(--paper-2); border: 1px solid var(--line); border-radius: 16px;
+  border-left: 4px solid var(--line-strong);
+}
+.hist-card.tone-red { border-left-color: var(--red); }
+.hist-card.tone-amber { border-left-color: var(--amber); }
+.hist-card.tone-green { border-left-color: var(--green); }
+.hist-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hist-date { font-size: 10.5px; color: var(--muted); letter-spacing: .02em; }
+.hist-pill {
+  font-size: 9.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+  background: var(--paper-3); color: var(--ink-soft); white-space: nowrap;
+}
+.hist-card.tone-red .hist-pill { background: var(--red-pale); color: var(--red-deep); }
+.hist-card.tone-amber .hist-pill { background: var(--amber-pale); color: var(--amber-deep); }
+.hist-card.tone-green .hist-pill { background: var(--green-pale); color: var(--green-deep); }
+.hist-card h3 { margin: 8px 0 4px; font-size: 16px; line-height: 1.35; }
+.hist-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 10.5px; color: var(--muted); }
+.hist-reasons { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 0; }
+.hist-reasons span { font-size: 9.5px; padding: 3px 7px; border-radius: 999px; background: var(--paper-3); color: var(--ink-soft); }
+.hist-actions { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+
+/* 结果页的历史提示 */
+.hist-banner {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding: 10px 12px;
+  border: 1px dashed var(--line-strong); border-radius: 14px; background: var(--paper-3);
+}
+.hist-banner .icon { width: 18px; height: 18px; color: var(--muted); flex: none; }
+.hist-banner div { flex: 1; min-width: 0; }
+.hist-banner strong { display: block; font-size: 12px; color: var(--ink); }
+.hist-banner p { margin: 2px 0 0; font-size: 10.5px; color: var(--muted); }
+
+/* ---------- 人体图配色变量 ---------- */
+.body-svg .torso-head, .body-svg .torso-neck { fill: #F4E7D3; stroke: #2F5A4A; }
+.body-svg .torso-body { fill: #F7EBD7; stroke: #2F5A4A; }
+.body-svg .torso-line { fill: none; stroke: #2F5A4A; }
+.body-svg .torso-rib { fill: none; stroke: #D8C3A8; }
+.body-svg .organ-liver { fill: #C98A6A; opacity: .14; }
+.body-svg .organ-stomach { fill: #D9A05B; opacity: .17; }
+.body-svg .bz-cell { fill: rgba(255, 255, 255, .55); stroke: rgba(47, 90, 74, .26); }
+.body-svg .bmark circle { fill: rgba(255, 255, 255, .94); stroke: rgba(47, 90, 74, .35); }
+.body-svg .bz-n { fill: #2f5a4a; }
+
+/* =========================================================
+   暗色模式
+   ========================================================= */
+body.dark {
+  color-scheme: dark;
+  --paper: #141715;
+  --paper-2: #1b211d;
+  --paper-3: #232b25;
+  --paper-4: #2c352e;
+  --ink: #ece7db;
+  --ink-soft: #cec7b7;
+  --muted: #9c9484;
+  --muted-2: #7f7868;
+  --green: #4f8a70;
+  --green-deep: #a3d4bc;
+  --green-mid: #74b092;
+  --green-soft: #27362f;
+  --green-pale: #1e2a24;
+  --red: #c96a56;
+  --red-deep: #f0a595;
+  --red-soft: #3a2521;
+  --red-pale: #2a1d1a;
+  --amber: #b98436;
+  --amber-deep: #e6bb7c;
+  --amber-soft: #3a2f1f;
+  --amber-pale: #282116;
+  --line: rgba(236, 231, 219, .13);
+  --line-strong: rgba(236, 231, 219, .26);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, .35);
+  --shadow: 0 18px 44px rgba(0, 0, 0, .45);
+  --shadow-lg: 0 26px 70px rgba(0, 0, 0, .55);
+  background:
+    radial-gradient(900px 560px at 8% -8%, #1f2822 0%, rgba(31, 40, 34, 0) 62%),
+    radial-gradient(800px 600px at 100% 6%, #1a2420 0%, rgba(26, 36, 32, 0) 55%),
+    var(--paper);
+}
+body.dark .page-grain { opacity: .25; }
+body.dark .topbar { background: rgba(20, 23, 21, .92); }
+body.dark .tabbar { background: rgba(24, 28, 25, .97); }
+body.dark .toast { background: #e9e4d8; color: #1a1e1b; }
+body.dark .modal-card { background: var(--paper-2); }
+body.dark .chip,
+body.dark .mini-chip,
+body.dark .seg,
+body.dark .input,
+body.dark .textarea,
+body.dark .quick-card,
+body.dark .form-card,
+body.dark .q-group,
+body.dark .result-card,
+body.dark .review-card,
+body.dark .entry,
+body.dark .hist-card,
+body.dark .settings-row,
+body.dark .describe-box,
+body.dark .severity-block,
+body.dark .pain-scale,
+body.dark .thirty-card,
+body.dark .hero-card { background: var(--paper-2); border-color: var(--line); }
+body.dark .chip.is-active,
+body.dark .mini-chip.is-active,
+body.dark .seg.is-active { background: #2f4a3d; border-color: #4c7b65; color: #e9f5ee; }
+body.dark .btn-primary { background: #3f7a63; color: #fff; }
+body.dark .btn-dark { background: #2b3f35; color: #eaf3ec; }
+body.dark .btn-ghost { border-color: var(--line-strong); color: var(--ink); }
+body.dark .entry-danger { background: #2a1d1a; border-color: #4a2f29; }
+body.dark .entry-warm { background: #282116; border-color: #463a25; }
+body.dark .entry-calm { background: #1e2a24; border-color: #2f4438; }
+body.dark .urgency-banner.tone-red { background: #2a1d1a; border-color: #4d2f28; }
+body.dark .urgency-banner.tone-amber { background: #282116; border-color: #4a3b22; }
+body.dark .urgency-banner.tone-green { background: #1e2a24; border-color: #2f4438; }
+body.dark .body-svg .torso-head,
+body.dark .body-svg .torso-neck { fill: #2a332c; stroke: #7fb59a; }
+body.dark .body-svg .torso-body { fill: #232c26; stroke: #7fb59a; }
+body.dark .body-svg .torso-line { stroke: #7fb59a; }
+body.dark .body-svg .torso-rib { stroke: #4a5a50; }
+body.dark .body-svg .organ-liver { fill: #a5624c; opacity: .22; }
+body.dark .body-svg .organ-stomach { fill: #b07f3f; opacity: .24; }
+body.dark .body-svg .bz-cell { fill: rgba(255, 255, 255, .05); stroke: rgba(163, 212, 188, .22); }
+body.dark .body-svg .bmark circle { fill: #2a332c; stroke: rgba(163, 212, 188, .35); }
+body.dark .body-svg .bz-n { fill: #d7ece0; }
+body.dark .pain-readout.p0 { background: #1e2a24; border-color: #2f4438; }
+body.dark .pain-readout.p1 { background: #202b23; border-color: #33452f; }
+body.dark .pain-readout.p2 { background: #2a2718; border-color: #453f24; }
+body.dark .pain-readout.p3 { background: #2e2416; border-color: #4c3a22; }
+body.dark .pain-readout.p4 { background: #301f18; border-color: #4f3326; }
+body.dark .pain-readout.p5 { background: #331b17; border-color: #572f28; }
+body.dark .pain-score strong { color: #e9f2ec; }
+body.dark .pain-legend li { background: rgba(255, 255, 255, .04); }
+body.dark .pain-legend li.is-active { background: rgba(255, 255, 255, .08); }
+body.dark .anp-panel { background: var(--paper-2); }
+body.dark .anp-log { background: var(--paper); }
+body.dark .anp-msg.bot { background: #222922; border-color: var(--line); }
+body.dark .anp-chip { background: #222922; }
+body.dark .anp-compose input { background: #222922; }
+body.dark .anp-fab { background: radial-gradient(circle at 35% 25%, #2b332c, #1d2420); }
+
+/* 暗色：首页与卡片里硬编码的浅色块 */
+body.dark .hero-card { background: linear-gradient(160deg, #1e2620, #17201a); border-color: var(--line); }
+body.dark .hero-bubble { background: #242c26; color: var(--ink-soft); border-color: var(--line); }
+body.dark .hero-card-foot { background: rgba(255, 255, 255, .04); }
+body.dark .home-location { background: #1b211d; border-color: var(--line); }
+body.dark .home-location.is-on { background: #1d2a22; }
+body.dark .quick-card { background: var(--paper-2); border-color: var(--line); }
+body.dark .home-disclaimer { background: #241d17; border-color: #4a3a28; }
+body.dark .thirty-card { background: linear-gradient(160deg, #1c2a22, #16211b); border-color: var(--line); }
+body.dark .thirty-step { background: rgba(255, 255, 255, .04); }
+body.dark .mini-article { background: var(--paper-2); border-color: var(--line); }
+body.dark .learn-tip { background: #23302a; border-color: #33453a; }
+body.dark .inline-warning { background: #3a2b1c; border-color: #5a4227; color: var(--ink); }
+body.dark .review-row { border-color: var(--line); }
+body.dark .form-head { background: rgba(255, 255, 255, .03); }
+body.dark .address-loc { background: rgba(255, 255, 255, .04); }
+body.dark .entry-foot { color: var(--green-deep); }
+body.dark .toast.toast-error { background: #f1c7bd; color: #3a1c15; }
+body.dark .toast.toast-success { background: #cfe7d8; color: #17301f; }
+body.dark input::placeholder, body.dark textarea::placeholder { color: #6f6a5d; }
+
+/* 窄屏顶栏：给大字 / 暗色两个开关腾位置 */
+@media (max-width: 600px) {
+  .topbar { gap: 8px; padding: 0 10px; }
+  .top-actions { gap: 6px; }
+  .location-chip .location-text { display: none; }
+  .location-chip { padding: 0 8px; }
+  .ui-toggle { width: 30px; height: 30px; }
+  .ui-toggle .icon { width: 15px; height: 15px; }
+  .ui-toggle-text { font-size: 14px; }
+  .brand-copy small { display: none; }
+}
+
+/* 暗色：结果页里的浅色卡片 */
+body.dark .tcm-card,
+body.dark .nearby-card,
+body.dark .tests-row,
+body.dark .learn-strip,
+body.dark .safety-card,
+body.dark .plan-card,
+body.dark .result-disclaimer,
+body.dark .result-top,
+body.dark .critical-route { background: var(--paper-2); border-color: var(--line); }
+body.dark .tcm-card { background: linear-gradient(160deg, #1f2a23, #1a221d); }
+body.dark .tcm-seal { background: #2f4a3d; color: #d9ece2; }
+body.dark .tcm-card .tcm-note { color: var(--muted); }
+body.dark .tests-row .test-chips span { background: #232b25; color: var(--ink-soft); border-color: var(--line); }
+body.dark .safety-card { background: #2a1d1a; border-color: #4d2f28; }
+body.dark .result-disclaimer { color: var(--muted); }
+
+/* =========================================================
+   v3.3：Weisafety 署名 + 大字模式可读性强化
+   ========================================================= */
+
+.team-tag {
+  display: inline-block; margin: 2px 0 10px; padding: 4px 10px; border-radius: 999px;
+  background: var(--green-pale); color: var(--green-deep);
+  font-size: 10px; font-weight: 800; letter-spacing: .18em;
+}
+.team-card {
+  display: flex; align-items: center; gap: 12px; margin: 16px 0 8px; padding: 14px 16px;
+  border-radius: 16px; border: 1px solid var(--line); background: var(--paper-2);
+}
+.team-card .icon { width: 26px; height: 26px; color: var(--green); flex: none; }
+.team-card strong { display: block; font-size: 15px; letter-spacing: .14em; color: var(--green-deep); }
+.team-card p { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+body.dark .team-card { background: var(--paper-2); }
+body.dark .team-tag { background: #2f4a3d; color: #d9ece2; }
+
+/* ---------- 大字模式：整体再放大一档，关键小字也放大 ---------- */
+body.big-text .screen { font-size: 19px; line-height: 1.8; }
+body.big-text .screen h1 { font-size: clamp(32px, 8.4vw, 44px); line-height: 1.18; letter-spacing: -.01em; }
+body.big-text .screen h2 { font-size: 28px; line-height: 1.28; }
+body.big-text .screen h3 { font-size: 22px; line-height: 1.34; }
+body.big-text .screen p,
+body.big-text .screen li { font-size: 19px; line-height: 1.9; }
+body.big-text .screen small { font-size: 14.5px; }
+body.big-text .screen .kicker { font-size: 13px; }
+body.big-text .screen .micro-note { font-size: 14.5px; line-height: 1.7; color: var(--muted); }
+body.big-text .screen .chip { font-size: 17px; padding: 12px 15px; }
+body.big-text .screen .chip small { font-size: 13.5px; }
+body.big-text .screen .mini-chip { font-size: 15px; padding: 10px 12px; }
+body.big-text .screen .btn { font-size: 18px; padding: 15px 22px; }
+body.big-text .screen .btn-small { font-size: 15.5px; padding: 11px 14px; }
+body.big-text .screen .text-link { font-size: 15px; }
+body.big-text .screen .q-head h3 { font-size: 22px; }
+body.big-text .screen .q-head span { font-size: 14px; }
+body.big-text .screen .entry-title { font-size: 24px; line-height: 1.3; }
+body.big-text .screen .entry-desc { font-size: 16.5px; line-height: 1.65; }
+body.big-text .screen .entry-foot { font-size: 16px; }
+body.big-text .screen .entry-time { font-size: 13.5px; }
+body.big-text .screen .safety-strip { font-size: 15.5px; line-height: 1.7; }
+body.big-text .screen .inline-warning span { font-size: 15.5px; line-height: 1.7; }
+body.big-text .screen .review-row span { font-size: 16px; }
+body.big-text .screen .review-row strong { font-size: 19px; line-height: 1.7; }
+body.big-text .screen .legend-row { font-size: 14.5px; }
+body.big-text .screen .body-hint { font-size: 14px; line-height: 1.7; }
+body.big-text .screen .pain-band strong { font-size: 20px; }
+body.big-text .screen .pain-band p { font-size: 16px; line-height: 1.7; }
+body.big-text .screen .pain-readout { padding: 14px 16px; }
+body.big-text .screen .pain-tick { width: 30px; height: 30px; font-size: 13px; }
+body.big-text .screen .range-labels { font-size: 13.5px; }
+body.big-text .screen .pain-legend summary { font-size: 15px; }
+body.big-text .screen .pain-legend li strong { font-size: 15.5px; }
+body.big-text .screen .pain-legend li p { font-size: 14px; line-height: 1.7; }
+body.big-text .screen .hist-date { font-size: 12.5px; }
+body.big-text .screen .hist-pill { font-size: 12px; }
+body.big-text .screen .hist-card h3 { font-size: 19px; line-height: 1.4; }
+body.big-text .screen .hist-meta { font-size: 12.5px; }
+body.big-text .screen .hist-reasons span { font-size: 12px; }
+body.big-text .screen .hist-banner strong { font-size: 15px; }
+body.big-text .screen .hist-banner p { font-size: 13px; }
+body.big-text .screen .settings-row strong { font-size: 19px; }
+body.big-text .screen .settings-row small { font-size: 14.5px; }
+body.big-text .screen .field-label { font-size: 15.5px; }
+body.big-text .screen .field-hint { font-size: 13.5px; }
+body.big-text .screen input,
+body.big-text .screen textarea,
+body.big-text .screen select { font-size: 18px; }
+body.big-text .screen .tab-item span { font-size: 13.5px; }
+body.big-text .screen .toast { font-size: 15px; }
+body.big-text .topbar .brand-copy strong { font-size: 18px; }
+body.big-text .topbar .brand-copy small { font-size: 12px; }
+body.big-text .modal-card h2 { font-size: 29px; }
+body.big-text .modal-body { font-size: 19px; line-height: 1.85; }
+body.big-text .modal-body p,
+body.big-text .modal-body li { font-size: 19px; }
+body.big-text .anp-msg { font-size: 15px; }
+body.big-text .anp-chip { font-size: 13.5px; }
+body.big-text .about-lead { font-size: 19px; line-height: 1.85; }
+body.big-text .result-disclaimer p { font-size: 17px; line-height: 1.85; }
+body.big-text .name-word { font-size: 44px; }
+body.big-text .version-line { font-size: 14px; }
+body.big-text .team-card strong { font-size: 18px; }
+body.big-text .team-card p { font-size: 14px; }
+body.big-text .team-tag { font-size: 12px; }
+body.big-text .line-note { font-size: 14.5px; }
+
+/* 品牌长名：Weisafety */
+.name-word.is-long { font-size: clamp(24px, 5.6vw, 38px); letter-spacing: -.01em; font-weight: 800; }
+body[data-lang="en"] .brand-copy strong { font-size: 13.5px; letter-spacing: .01em; }
+body[data-lang="en"] body.big-text .brand-copy strong { font-size: 15px; }
+
+.name-card p { font-size: 12px; line-height: 1.78; }
+.version-line { font-size: 11px; line-height: 1.7; }
+.team-tag { font-size: 11px; }
+body.big-text .name-card p { font-size: 15px; line-height: 1.8; }
+body.big-text .version-line { font-size: 13.5px; }
+
+/* v3.6.1 人体剪影底图：370×520，九宫格重新对齐 */
+.body-map { width: min(100%, 340px); aspect-ratio: 370 / 520; }
+.body-svg image { pointer-events: none; }
+
+@media (max-width: 600px) {
+  .body-legend { grid-template-columns: 1fr; }
+  .legend-row { font-size: 10.5px; }
 }
